@@ -273,7 +273,11 @@ window.onload = function () {
     var clickToRead = document.getElementById("clickToRead");
     var letterText = document.getElementById("letterText");
     var music = document.getElementById("bgMusic");
+music.currentTime = 0;
 
+if (music) {
+    music.play().catch(function () {});
+}
     // Mostrar mensaje después de 8 segundos
     setTimeout(function () {
         birthdayMessage.className = "show";
