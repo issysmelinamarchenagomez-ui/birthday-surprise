@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ash 🎂</title>
+
+<!-- Fuente bonita -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================
+   CONFIGURACIÓN GENERAL
+========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(to bottom,
+        #1b4fc9 0%,
+        #5da9ff 35%,
+        #8fd3ff 65%,
+        #ffd6f5 100%);
+    position: relative;
+}
+
+/* ==========================
+   ESTRELLAS
+========================== */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.95) 2px, transparent 3px),
+        radial-gradient(circle, rgba(255,255,200,0.9) 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 2px);
+    background-size: 180px 180px, 260px 260px, 320px 320px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.6; }
+    to   { opacity: 1; }
+}
+
+/* ==========================
+   STITCH
+========================== */
+#stitchContainer {
+    position: absolute;
+    top: -500px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flyAcross 8s ease-in-out forwards;
+    z-index: 10;
+}
+
+#stitch {
+    width: 320px;
+    max-width: 80vw;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+}
+
+@keyframes flyAcross {
+    0% {
+        top: -500px;
+        left: 50%;
+        transform: translateX(-50%) scale(0.8);
+    }
+    30% {
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%) scale(1);
+    }
+    70% {
+        top: 80px;
+        left: 52%;
+        transform: translateX(-50%) scale(1);
+    }
+    100% {
+        top: -500px;
+        left: 65%;
+        transform: translateX(-50%) scale(0.9);
+    }
+}
+
+/* ==========================
+   MENSAJE PRINCIPAL
+========================== */
+#birthdayMessage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+#birthdayMessage.show {
+    opacity: 1;
+}
+
+#birthdayMessage h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 4rem;
+    color: white;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    margin-bottom: 20px;
+}
+
+#openLetter {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+/* ==========================
+   CLASE PARA OCULTAR
+========================== */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================
+   PERGAMINO
+========================== */
+#scrollContainer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#scroll {
+    width: 90%;
+    max-width: 700px;
+    max-height: 85vh;
+    background: #fff8dc;
+    border: 8px solid #d2b48c;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    overflow-y: auto;
+    animation: unroll 1.5s ease-out;
+}
+
+@keyframes unroll {
+    from {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+#scrollBody {
+    padding: 40px;
+    text-align: center;
+}
+
+#clickToRead {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #8b5a2b;
+    cursor: pointer;
+}
+
+#letterText {
+    margin-top: 30px;
+    text-align: left;
+    line-height: 1.9;
+    font-size: 1.15rem;
+    color: #5c4033;
+}
+
+#letterText p {
+    margin-bottom: 20px;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media (max-width: 768px) {
+    #stitch {
+        width: 240px;
+    }
+
+    #birthdayMessage h1 {
+        font-size: 2.3rem;
+    }
+
+    #openLetter {
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+
+    #scrollBody {
+        padding: 25px;
+    }
+
+    #letterText {
+        font-size: 1rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Música opcional -->
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Fondo -->
+<div class="stars"></div>
+
+<!-- Stitch -->
+<div id="stitchContainer">
+    <img src="stitch.png" alt="Stitch con globos" id="stitch">
+</div>
+
+<!-- Mensaje -->
+<div id="birthdayMessage">
+    <h1>Happy Birthday to you Ash</h1>
+    <p id="openLetter">Haz clic para abrir tu carta 💌</p>
+</div>
+
+<!-- Pergamino -->
+<div id="scrollContainer" class="hidden">
+    <div id="scroll">
+        <div id="scrollBody">
+            <p id="clickToRead">Haz clic aquí para leer tu carta 💖</p>
+
+            <div id="letterText" class="hidden">
+                <p>¡Felices 22 años! 🥳✨</p>
+
+                <p>Espero que la estés pasando muy bien hoy en tu día y que Dios te bendiga muchísimo siempre.</p>
+
+                <p>Aprovecho este mensajito para darte las gracias de todo corazón. Estos últimos años han sido bastante difíciles para mí, y tu apoyo ha sido tan incondicional, que te convertiste en una hermana de otra madre. De verdad espero haber sido también un gran apoyo para ti en tus momentos complicados, porque sabes que aquí estoy siempre.</p>
+
+                <p>Te quiero muchísimo y mi mayor deseo es que nuestra amistad dure lo que dure nuestra vida en este planeta. Disfruta un montón de tu día, te lo mereces todo. ¡Y espero que te guste mucho tu regalo! 🎁💖</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Esperar a que toda la página cargue
+window.onload = function () {
+
+    // Referencias a los elementos
+    var birthdayMessage = document.getElementById("birthdayMessage");
+    var openLetter = document.getElementById("openLetter");
+    var scrollContainer = document.getElementById("scrollContainer");
+    var clickToRead = document.getElementById("clickToRead");
+    var letterText = document.getElementById("letterText");
+    var music = document.getElementById("bgMusic");
+
+    // Mostrar mensaje después de 8 segundos
+    setTimeout(function () {
+        birthdayMessage.className = "show";
+    }, 8000);
+
+    // Abrir pergamino
+    openLetter.onclick = function () {
+        scrollContainer.className = "";
+
+        // Intentar reproducir música
+        if (music) {
+            music.play().catch(function () {});
+        }
+    };
+
+    // Mostrar carta
+    clickToRead.onclick = function () {
+        letterText.className = "";
+        clickToRead.style.display = "none";
+    };
+};
+</script>
+
+</body>
+</html>
